@@ -5,12 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Probando WebSockets</title>
     <link rel="stylesheet" href="/output.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
   </head>
   <body>
     <main
       class="min-h-screen flex justify-center items-center bg-gray-900 relative"
     >
-      <div class="flex gap-2 text-2xl font-bold text-white">
+      <div class="flex gap-2 text-2xl font-bold text-white relative">
         Usuarios activos:
         <p id="numeroUsuarios"></p>
       </div>
@@ -38,23 +42,40 @@
     socket.on("toast_conectado", (msg) => {
       const item = document.createElement("li");
       const contenido = document.createElement("div");
+      const tiempo = document.createElement("div");
       const fecha = document.createElement("p");
+      const texto = document.createElement("p");
+      const icono = document.createElement("i");
 
-      item.classList.add("text-white", "text-bold");
-
-      contenido.classList.add(
+      item.classList.add(
         "flex",
         "flex-col",
         "items-center",
         "w-full",
+        "justify-center",
         "max-w-xs",
         "p-4",
         "text-gray-500",
         "bg-white",
+        "gap-2",
+        "text-left",
         "rounded-lg",
         "shadow-sm",
         "mb-2"
       );
+
+      icono.classList.add("fa-solid", "fa-circle-user", "fa-xl");
+
+      tiempo.classList.add("block");
+
+      contenido.classList.add(
+        "flex",
+        "items-center",
+        "justify-center",
+        "gap-6"
+      );
+
+      texto.textContent = msg;
 
       fecha.classList.add("text-gray-400", "underline");
       fecha.textContent = new Date().toLocaleDateString("es-ES", {
@@ -63,14 +84,19 @@
         day: "2-digit",
       });
 
-      contenido.textContent = msg;
+      contenido.appendChild(icono);
+      contenido.appendChild(texto);
+      tiempo.appendChild(fecha);
+
+      item.appendChild(contenido);
+      item.appendChild(tiempo);
 
       toast.appendChild(item);
-      item.appendChild(contenido);
-      contenido.appendChild(fecha);
 
       setTimeout(() => {
         item.remove();
+        tiempo.remove();
+        icono.remove();
         contenido.remove();
         fecha.remove();
       }, 5000);
