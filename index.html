@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Probando WebSockets</title>
+    <link rel="stylesheet" href="/output.css" />
+  </head>
+  <body>
+    <main
+      class="min-h-screen flex justify-center items-center bg-gray-900 relative"
+    >
+      <div class="flex gap-2 text-2xl font-bold text-white">
+        Usuarios activos:
+        <p id="numeroUsuarios"></p>
+      </div>
+      <ul
+        class="flex flex-col-reverse absolute right-2 bottom-0 overflow-y-auto h-full w-64"
+        id="toast"
+      ></ul>
+    </main>
+  </body>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const usuarios = document.getElementById("numeroUsuarios");
+    const toast = document.getElementById("toast");
+    const socket = io();
+
+    function actualizarUsuarios(params) {
+      usuarios.innerHTML = params;
+    }
+
+    socket.on("usuario_conectado", (msg) => {
+      actualizarUsuarios(msg);
+    });
+
+    socket.on("toast_conectado", (msg) => {
+      const item = document.createElement("li");
+      const contenido = document.createElement("div");
+      const fecha = document.createElement("p");
+
+      item.classList.add("text-white", "text-bold");
+
+      contenido.classList.add(
+        "flex",
+        "flex-col",
+        "items-center",
+        "w-full",
+        "max-w-xs",
+        "p-4",
+        "text-gray-500",
+        "bg-white",
+        "rounded-lg",
+        "shadow-sm",
+        "mb-2"
+      );
+
+      fecha.classList.add("text-gray-400", "underline");
+      fecha.textContent = new Date().toLocaleDateString("es-ES", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      });
+
+      contenido.textContent = msg;
+
+      toast.appendChild(item);
+      item.appendChild(contenido);
+      contenido.appendChild(fecha);
+
+      setTimeout(() => {
+        item.remove();
+        contenido.remove();
+        fecha.remove();
+      }, 5000);
+    });
+
+    socket.on("usuario_desconectado", (msg) => {
+      actualizarUsuarios(msg);
+    });
+  </script>
+</html>
