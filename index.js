@@ -11,7 +11,7 @@ const app = express();
 const server = createServer(app);
 const io = new Server(server);
 
-const NUEVO_USUARIO_MENSAJE = "Un nuevo usuario a ingreso a la pagina";
+const NUEVO_USUARIO_MENSAJE = "Un nuevo usuario a ingresado a la pagina";
 
 let usuarios = 0;
 
